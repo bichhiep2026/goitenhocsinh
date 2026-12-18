@@ -1,0 +1,81 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Outfit", system-ui, -apple-system, sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  body {
+    font-family: var(--font-sans);
+    background-color: #F4F7FB;
+    color: #0F172A;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+/* Custom checkered finish line pattern */
+.finish-checker {
+  background-image:
+    linear-gradient(45deg, #0F172A 25%, transparent 25%),
+    linear-gradient(-45deg, #0F172A 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, #0F172A 75%),
+    linear-gradient(-45deg, transparent 75%, #0F172A 75%);
+  background-size: 16px 16px;
+  background-position: 0 0, 0 8px, 8px -8px, -8px 0;
+  background-color: #FFFFFF;
+}
+
+/* Subtle lane motion dash */
+@keyframes track-scroll {
+  from {
+    background-position: 0 0;
+  }
+  to {
+    background-position: -64px 0;
+  }
+}
+
+.track-moving {
+  animation: track-scroll 0.65s linear infinite;
+}
+
+@keyframes racer-bob {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-2.5px) rotate(-1.5deg);
+  }
+}
+
+.racer-running {
+  animation: racer-bob 0.28s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .track-moving,
+  .racer-running {
+    animation: none !important;
+  }
+}
+
+/* Custom thin scrollbar for large classroom rosters */
+.thin-scrollbar::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.thin-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+.thin-scrollbar::-webkit-scrollbar-thumb {
+  background: #CBD5E1;
+  border-radius: 9999px;
+}
+.thin-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: #94A3B8;
+}
